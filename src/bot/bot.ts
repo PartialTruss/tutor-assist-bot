@@ -7,6 +7,7 @@ import { ownerKeyboard } from "./keyboard.js";
 import { registerHomeworkActions } from "./homework.js";
 import { authorizeOwner } from "./middleware/authorize.js";
 import { consumePending, clearPending } from "./pending.js";
+import { registerMeetLinks } from "./meet.js";
 import { registerReminders, saveReminderFromText } from "./reminders.js";
 import { registerTaskFormatting, replyWithChecklist } from "./tasks.js";
 
@@ -20,6 +21,7 @@ export const ownerCommands = [
   { command: "bdays", description: "List student birthdays" },
   { command: "delbday", description: "Remove a student birthday" },
   { command: "events", description: "Preview today's or tomorrow's digest" },
+  { command: "meet", description: "New Google Meet block with a fresh link" },
 ];
 
 function scheduleOverview(): string {
@@ -52,6 +54,7 @@ function scheduleOverview(): string {
     "/addbday — save a Shamsi or Gregorian birthday",
     "/bdays — list birthdays",
     "/events — preview today's digest",
+    "/meet — blank class block with a new Google Meet link",
   ].join("\n");
 }
 
@@ -78,6 +81,7 @@ export function createBot(): Bot {
   registerTaskFormatting(bot);
   registerReminders(bot);
   registerBirthdays(bot);
+  registerMeetLinks(bot);
 
   bot.command("cancel", async (ctx) => {
     if (!ctx.chat || !clearPending(ctx.chat.id)) return;

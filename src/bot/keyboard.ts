@@ -5,5 +5,6 @@ export const ownerKeyboard = new Keyboard()
   .text("Set reminder")
   .row()
   .text("My reminders")
+  .text("Meet link")
   .resized()
   .persistent();
