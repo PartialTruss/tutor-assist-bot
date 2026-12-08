@@ -9,15 +9,18 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:calendar": "tsx test/calendar.test.ts"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
+    "date-fns-jalali": "^4.4.0-2",
     "dotenv": "^16.4.7",
     "express": "^5.2.1",
     "grammy": "^1.35.0",
+    "node-appwrite": "^33.0.0",
     "node-cron": "^3.0.3"
   },
   "devDependencies": {

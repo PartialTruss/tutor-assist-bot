@@ -79,6 +79,13 @@ export function startCronJobs(bot: Bot): ScheduledTask[] {
       },
     },
     {
+      label: "Saeid update",
+      expression: env.cron.saeidUpdate,
+      task: async () => {
+        await sendToOwner(bot.api, messages.saeidUpdate);
+      },
+    },
+    {
       label: "Unbooked classes",
       expression: env.cron.booking,
       task: async () => {

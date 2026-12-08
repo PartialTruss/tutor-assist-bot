@@ -1,8 +1,10 @@
 import express from "express";
 import { createBot, ownerCommands } from "./bot/bot.js";
 import { env } from "./config/env.js";
+import { startDailyReminders } from "./calendar/dailyReminders.job.js";
 import { startReminderLoop } from "./bot/reminders.js";
 import { startCronJobs } from "./cron/index.js";
+import { loadBirthdays } from "./state/birthdays.js";
 import { loadHomeworkState } from "./state/homework.js";
 import { loadReminders } from "./state/reminders.js";
 
@@ -59,6 +61,7 @@ async function main(): Promise<void> {
 
   await loadHomeworkState();
   await loadReminders();
+  await loadBirthdays();
 
   const bot = createBot();
 
@@ -79,6 +82,7 @@ async function main(): Promise<void> {
 
   const tasks = startCronJobs(bot);
   tasks.push(startReminderLoop(bot.api));
+  tasks.push(startDailyReminders(bot.api));
   console.log(`[boot] Owner chat: ${env.myChatId}`);
 
   let stopping = false;

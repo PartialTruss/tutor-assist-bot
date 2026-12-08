@@ -2,6 +2,7 @@ import { Bot } from "grammy";
 import { env } from "../config/env.js";
 import { isCollected } from "../state/homework.js";
 import { calendarDate } from "../time.js";
+import { registerBirthdays } from "./birthdays.js";
 import { ownerKeyboard } from "./keyboard.js";
 import { registerHomeworkActions } from "./homework.js";
 import { authorizeOwner } from "./middleware/authorize.js";
@@ -15,6 +16,10 @@ export const ownerCommands = [
   { command: "tasks", description: "Format a task list into the checklist" },
   { command: "remind", description: "Set a reminder for a date and time" },
   { command: "reminders", description: "Show or cancel your reminders" },
+  { command: "addbday", description: "Save a student birthday" },
+  { command: "bdays", description: "List student birthdays" },
+  { command: "delbday", description: "Remove a student birthday" },
+  { command: "events", description: "Preview today's or tomorrow's digest" },
 ];
 
 function scheduleOverview(): string {
@@ -31,15 +36,22 @@ function scheduleOverview(): string {
     "",
     "Availability and booking",
     "• Friday 10:00 — Check next week's availability",
+    "• Friday 10:00 — Tell Saeid about the Roya Booklet and TED Talk video",
     "• Saturday–Wednesday 11:00 — Reach out to students who have not booked",
     "",
     "Platform",
     "• Saturday–Thursday 22:00 — Ask students to confirm classes",
     "",
+    "Calendar",
+    "• 08:00 — Birthdays and Shamsi / Gregorian events",
+    "",
     "/status — today's homework state",
     "/tasks — paste a task list and get the assignment checklist",
     "/remind — set a date and time, then get a message when it arrives",
     "/reminders — show or cancel your reminders",
+    "/addbday — save a Shamsi or Gregorian birthday",
+    "/bdays — list birthdays",
+    "/events — preview today's digest",
   ].join("\n");
 }
 
@@ -65,6 +77,7 @@ export function createBot(): Bot {
   registerHomeworkActions(bot);
   registerTaskFormatting(bot);
   registerReminders(bot);
+  registerBirthdays(bot);
 
   bot.command("cancel", async (ctx) => {
     if (!ctx.chat || !clearPending(ctx.chat.id)) return;
